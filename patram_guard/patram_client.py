@@ -181,7 +181,7 @@ class PatramClient:
         max_new_tokens: int = 1024,
     ) -> None:
         import torch
-        from transformers import AutoModelForCausalLM, AutoProcessor
+        from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoProcessor
 
         self.model_id = model_id
         self.max_new_tokens = max_new_tokens
@@ -202,7 +202,10 @@ class PatramClient:
         else:
             kwargs["torch_dtype"] = torch.bfloat16 if dtype == "bf16" else torch.float16
 
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
+        try:
+            self.model = AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+        except Exception:
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
         self.model.eval()
 
     def _generate(self, image: Any, prompt: str) -> str:
