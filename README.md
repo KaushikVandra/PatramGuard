@@ -35,14 +35,14 @@ python run_eval.py --mode patram --manifest data/synthetic/manifest.jsonl --out-
 python run_eval.py --mode replay --cache results/predictions.jsonl --out-dir results
 ```
 
-### Free GPU Run (₹0)
-Upload [`notebooks/PatramGuard_Kaggle_T4x2.ipynb`](notebooks/PatramGuard_Kaggle_T4x2.ipynb) to Kaggle with **Accelerator: GPU T4 × 2** and **Internet: On**.
+### Kaggle Notebook (2× T4 GPU)
+Run [`notebooks/PatramGuard_Kaggle_T4x2.ipynb`](notebooks/PatramGuard_Kaggle_T4x2.ipynb) with **Accelerator: GPU T4 x2**, **Internet: On**, and a Hugging Face `HF_TOKEN` secret (required for the gated `bharatgenai/Patram1.5-7B` repo).
 
-### Interactive Demo (₹0 Always-Online)
+### Interactive Demo
 ```bash
 streamlit run app/demo_app.py
 ```
-Deploy free on **Hugging Face Spaces (CPU)** or **Streamlit Community Cloud** with cached `results/predictions.jsonl`.
+Serves cached `results/predictions.jsonl` with an interactive risk–coverage threshold slider and per-document check explorer (deployable on Hugging Face Spaces CPU or Streamlit Community Cloud).
 
 ---
 
@@ -71,7 +71,7 @@ python3 -m unittest discover -s tests -v
 ├── app/
 │   └── demo_app.py        # Streamlit interactive demo + threshold slider
 ├── docs/
-│   └── writeup_template.md    # 2-page PDF submission template
+│   └── writeup.md             # Project write-up (2-page report)
 └── run_eval.py            # One-command reproducible evaluation script
 ```
 

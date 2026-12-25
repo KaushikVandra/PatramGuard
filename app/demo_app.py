@@ -19,17 +19,16 @@ st.set_page_config(page_title="PatramGuard — Zero Silent Errors", layout="wide
 RESULTS_PATH = Path("results/predictions.jsonl")
 DATA_ROOT = Path("data/synthetic")
 
-st.title("PatramGuard — Zero Silent Errors (Track 3)")
+st.title("PatramGuard — Zero Silent Errors")
 st.info(
-    "Interactive explorer running **cached `bharatgenai/Patram1.5-7B` outputs** so this demo stays live 24/7 at **₹0 hosting cost**. "
-    "To reproduce fresh GPU inference on any image, run `python run_eval.py --mode patram` from the public GitHub repo (or use the Kaggle T4 × 2 notebook)."
+    "Interactive results explorer powered by **cached `bharatgenai/Patram1.5-7B` outputs**. "
+    "To run fresh GPU inference on new documents, execute `python run_eval.py --mode patram` from the GitHub repository."
 )
 
 if not RESULTS_PATH.exists():
     st.warning(
-        f"No cached results found at `{RESULTS_PATH}` yet. "
-        "Run the Kaggle notebook (`notebooks/PatramGuard_Kaggle_T4x2.ipynb`) or `python run_eval.py --mode patram`, "
-        "then place `predictions.jsonl` inside `results/`."
+        f"Cached evaluation file not found at `{RESULTS_PATH}`. "
+        "Run `python run_eval.py --mode patram` to generate `results/predictions.jsonl`."
     )
     st.stop()
 
