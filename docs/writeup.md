@@ -1,6 +1,6 @@
 # PatramGuard — Zero Silent Errors on Academic Marksheets
 **Track 3 · Patram Innovision Hackathon by BharatGen (2026)** · **Author:** Kaushik Vandra  
-**Repo:** https://github.com/KaushikVandra/PatramGuard · **Model:** `bharatgenai/Patram1.5-7B`
+**Repo:** https://github.com/KaushikVandra/PatramGuard · **Live Demo:** https://patramguard.streamlit.app/ · **Model:** `bharatgenai/Patram1.5-7B`
 
 ---
 

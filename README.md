@@ -1,6 +1,6 @@
 # PatramGuard — Zero Silent Errors (Track 3)
 
-**Patram Innovision Hackathon by BharatGen (2026)** · **Track 3: Zero Silent Errors** · Model: [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) · Author: **Kaushik Vandra**
+**Patram Innovision Hackathon by BharatGen (2026)** · **Track 3: Zero Silent Errors** · Model: [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) · Author: **Kaushik Vandra** · **Live Demo:** [patramguard.streamlit.app](https://patramguard.streamlit.app/)
 
 PatramGuard is a triage-first verification layer around **Patram 1.5** for Indian academic marksheets and grade cards. Instead of silently accepting uncertain or tampered model outputs, every document is classified as:
 
