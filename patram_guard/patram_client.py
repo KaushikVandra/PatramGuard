@@ -211,12 +211,36 @@ class PatramClient:
     def _generate(self, image: Any, prompt: str) -> str:
         import torch
 
-        inputs = self.processor(text=prompt, images=image, return_tensors="pt")
+        messages = [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image"},
+                    {"type": "text", "text": prompt},
+                ],
+            }
+        ]
+        # Patram 1.5 requires chat template so the <image> placeholder token matches image_grids.
+        if hasattr(self.processor, "apply_chat_template"):
+            try:
+                formatted_prompt = self.processor.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True
+                )
+            except Exception:
+                formatted_prompt = self.processor.tokenizer.apply_chat_template(
+                    messages, tokenize=False, add_generation_prompt=True
+                )
+        else:
+            formatted_prompt = self.processor.tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
+
+        inputs = self.processor(text=formatted_prompt, images=[image], return_tensors="pt")
         inputs = {
             k: (v.to(self.model.device) if hasattr(v, "to") else v)
             for k, v in inputs.items()
         }
-        with torch.no_grad():
+        with torch.inference_mode():
             generated_ids = self.model.generate(
                 **inputs,
                 max_new_tokens=self.max_new_tokens,
