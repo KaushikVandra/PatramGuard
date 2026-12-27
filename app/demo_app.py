@@ -62,6 +62,10 @@ df["exact_match"] = [exact_extraction_ok(r) for r in rows]
 st.sidebar.header("Triage Threshold Controls")
 accept_thr = st.sidebar.slider("Accept confidence threshold", 0.0, 1.0, 0.85, 0.05)
 abstain_thr = st.sidebar.slider("Abstain confidence threshold", 0.0, 0.5, 0.25, 0.05)
+st.sidebar.caption(
+    "Critical checks (SGPA math, `PASS`/`F` contradiction, prompt injection) always force "
+    "`send_for_review` even at low thresholds. Try **0.95** to see coverage shift from 9 → 7 docs."
+)
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     "**Quick Tour (for reviewers):**\n"
